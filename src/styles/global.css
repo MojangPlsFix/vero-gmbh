@@ -1,20 +1,22 @@
 /* Vero GmbH – Website
    Farben aus dem Logo: Navy und Gold. Schrift lokal eingebunden, keine Verbindung zu Google. */
-@font-face{font-family:Archivo;src:url(../assets/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 118%;font-display:swap}
-:root{--navy:#0b1d30;--gold:#dcb24a;--gold-hell:#f0cd6f;--weiss:#fff;--schraege:0px}
+@font-face{font-family:"Vero Sans";src:url(../assets/vero-sans.woff2) format("woff2");font-weight:400 640;font-stretch:100% 125%;font-display:swap}
+:root{--navy:#0b1d30;--gold:#dcb24a;--gold-hell:#f0cd6f;--weiss:#fff;--schraege:0px;
+  /* Breite der Überschriften: breit wie der Schriftzug im Logo, am Handy schmaler */
+  --breit:125%}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--weiss);color:var(--navy);font:18px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--weiss);color:var(--navy);font:18px/1.5 "Vero Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}
 img{display:block;max-width:100%}
 [hidden]{display:none!important}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:3px}
-h1,h2{font-weight:680;font-stretch:118%;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h1,h2{font-weight:560;font-stretch:var(--breit);letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(29px,4.1vw,56px)}
 h1 span{display:block}
-h2{font-size:clamp(25px,2.9vw,38px)}
-h3{font-size:18px;font-weight:680}
+h2{font-size:clamp(25px,2.7vw,37px)}
+h3{font-size:18px;font-weight:640}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .rand{padding-inline:max(24px,calc((100vw - 1200px)/2))}
 .skip{position:absolute;left:-9999px}
@@ -45,7 +47,7 @@ h3{font-size:18px;font-weight:680}
 .kontakt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px 80px;padding-block:clamp(56px,7vw,100px)}
 .kontakt h2+p{margin-top:16px}
 address{font-style:normal;display:grid;justify-items:start;gap:8px;margin-top:28px}
-.gross{font-size:clamp(25px,2.6vw,34px);font-weight:680;font-stretch:118%;letter-spacing:-.01em;line-height:1.2;text-decoration-color:var(--gold);text-decoration-thickness:4px}
+.gross{font-size:clamp(25px,2.6vw,34px);font-weight:560;font-stretch:var(--breit);letter-spacing:0;line-height:1.2;text-decoration-color:var(--gold);text-decoration-thickness:4px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
 label{font-size:16px;font-weight:600}
 .breit{grid-column:1/-1}
@@ -81,6 +83,7 @@ input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
   .teile section{padding-inline:24px}
 }
 @media(max-width:560px){
+  :root{--breit:112%}
   body{font-size:17px}
   .kopf{padding-top:16px}.kopf img{height:76px}
   .intro p,.teile p{font-size:18px}

@@ -1,8 +1,12 @@
-Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+vero-sans.woff2 ist eine verkleinerte Fassung von Zalando Sans
+(nur genutzte Zeichen, Stärke 400-640, Breite 100-125).
+Der Name wurde geändert, weil "Zalando" ein reservierter Schriftname ist.
+
+Copyright 2025 The Zalando Sans Project Authors (https://github.com/zalando/sans), with Reserved Font Name “Zalando”
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://openfontlicense.org
 
 
 -----------------------------------------------------------
