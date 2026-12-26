@@ -1,0 +1,93 @@
+/* Vero GmbH – Website
+   Farben aus dem Logo: Navy und Gold. Schrift lokal eingebunden, keine Verbindung zu Google. */
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--navy:#0b1d30;--gold:#dcb24a;--gold-hell:#f0cd6f;--weiss:#fff;--schraege:0px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--weiss);color:var(--navy);font:18px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+h1,h2{font-weight:680;font-stretch:118%;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(29px,4.1vw,56px)}
+h1 span{display:block}
+h2{font-size:clamp(25px,2.9vw,38px)}
+h3{font-size:18px;font-weight:680}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rand{padding-inline:max(24px,calc((100vw - 1200px)/2))}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:var(--navy);color:#fff;padding:10px 16px;z-index:2}
+
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px 0}
+.kopf img{height:104px;width:auto}
+.tel{font-weight:600;text-decoration:none;padding-block:10px;white-space:nowrap}
+.tel:hover{text-decoration:underline}
+
+.intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px 48px;align-items:end;padding-block:clamp(44px,6vw,84px) clamp(44px,5vw,72px)}
+.intro p{font-size:20px;margin-bottom:22px}
+.knopf{display:inline-block;background:var(--navy);color:#fff;border:0;font:inherit;font-weight:600;padding:14px 24px;text-decoration:none;cursor:pointer}
+.knopf:hover{background:var(--gold);color:var(--navy)}
+.knopf[disabled]{opacity:.6;cursor:wait}
+
+/* Die beiden Leistungen: ein Strich Navy, ein Strich Gold, wie das V im Logo */
+.teile{--schraege:150px;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--navy)}
+.teile section{padding-block:clamp(48px,6vw,88px)}
+.navy{color:#fff;padding-left:max(24px,calc((100vw - 1200px)/2));padding-right:calc(var(--schraege)/2 + 24px)}
+.gold{position:relative;isolation:isolate;margin-left:calc(var(--schraege)/-2);padding-left:calc(var(--schraege) + 24px);padding-right:max(24px,calc((100vw - 1200px)/2))}
+.gold::before{content:"";position:absolute;z-index:-1;inset:-1px 0;background:var(--gold);clip-path:polygon(var(--schraege) 0,100% 0,100% 100%,0 100%)}
+.teile p{margin-top:16px;font-size:20px;line-height:1.45}
+.teile h3{margin-top:28px}
+.navy h2,.navy h3{color:var(--gold-hell)}
+.teile ul{list-style:none;margin-top:4px}
+
+.kontakt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px 80px;padding-block:clamp(56px,7vw,100px)}
+.kontakt h2+p{margin-top:16px}
+address{font-style:normal;display:grid;justify-items:start;gap:8px;margin-top:28px}
+.gross{font-size:clamp(25px,2.6vw,34px);font-weight:680;font-stretch:118%;letter-spacing:-.01em;line-height:1.2;text-decoration-color:var(--gold);text-decoration-thickness:4px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+label{font-size:16px;font-weight:600}
+.breit{grid-column:1/-1}
+input,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:17px;font-weight:400;color:inherit;background:#fff;border:1.5px solid var(--navy);border-radius:0;padding:10px 12px;min-height:50px}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
+.senden{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.senden small{flex:1 1 240px;font-size:15px;line-height:1.4}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.meldung{background:#fbe6e3;color:#7d1a10;padding:14px 16px;margin-bottom:20px}
+#form-success{background:var(--gold);padding:28px}
+#form-success h3{font-size:24px;margin-bottom:6px}
+
+.fuss{background:var(--navy);color:#fff;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;justify-content:space-between;padding-block:24px}
+.fuss a{display:inline-block;padding-block:6px;margin-right:24px}
+.fuss a:last-child{margin-right:0}
+
+/* Impressum, Datenschutz */
+.legal{padding-block:clamp(40px,5vw,64px) 88px}
+.legal>*{max-width:44em}
+.legal h1{font-size:clamp(25px,4vw,46px);overflow-wrap:break-word;margin-bottom:16px}
+.legal section{margin-top:34px}
+.legal h2{font-size:22px;font-stretch:100%;letter-spacing:0;margin-bottom:8px}
+.legal section p+p,.legal section ul+p{margin-top:12px}
+.legal section ul{padding-left:1.1em;margin-top:8px}
+.legal dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);margin:32px 0 0;border-top:3px solid var(--gold)}
+.legal dt,.legal dd{margin:0;padding:10px 16px 10px 0;border-bottom:1px solid #c6ccd2}
+.legal dt{font-weight:600}
+.legal .stand{margin-top:32px;font-size:16px}
+
+@media(max-width:860px){
+  .intro,.kontakt,.teile{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(29px,6vw,50px)}
+  .teile{--schraege:0px}
+  .teile section{padding-inline:24px}
+}
+@media(max-width:560px){
+  body{font-size:17px}
+  .kopf{padding-top:16px}.kopf img{height:76px}
+  .intro p,.teile p{font-size:18px}
+  form{grid-template-columns:minmax(0,1fr)}
+  .legal dl{grid-template-columns:minmax(0,1fr)}
+  .legal dt{border:0;padding-bottom:0}.legal dd{padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
