@@ -1,6 +1,6 @@
 /* Vero GmbH – Website
    Farben aus dem Logo: Navy und Gold. Schrift lokal eingebunden, keine Verbindung zu Google. */
-@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(../assets/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 118%;font-display:swap}
 :root{--navy:#0b1d30;--gold:#dcb24a;--gold-hell:#f0cd6f;--weiss:#fff;--schraege:0px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -29,7 +29,7 @@ h3{font-size:18px;font-weight:680}
 .intro p{font-size:20px;margin-bottom:22px}
 .knopf{display:inline-block;background:var(--navy);color:#fff;border:0;font:inherit;font-weight:600;padding:14px 24px;text-decoration:none;cursor:pointer}
 .knopf:hover{background:var(--gold);color:var(--navy)}
-.knopf[disabled]{opacity:.6;cursor:wait}
+.hilfe .knopf:hover{background:#fff}
 
 /* Die beiden Leistungen: ein Strich Navy, ein Strich Gold, wie das V im Logo */
 .teile{--schraege:150px;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--navy)}
@@ -54,10 +54,8 @@ textarea{resize:vertical}
 input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
 .senden{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
 .senden small{flex:1 1 240px;font-size:15px;line-height:1.4}
-.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.meldung{background:#fbe6e3;color:#7d1a10;padding:14px 16px;margin-bottom:20px}
-#form-success{background:var(--gold);padding:28px}
-#form-success h3{font-size:24px;margin-bottom:6px}
+.hilfe{background:var(--gold);padding:18px 20px}
+.hilfe .knopf{margin-top:12px}
 
 .fuss{background:var(--navy);color:#fff;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;justify-content:space-between;padding-block:24px}
 .fuss a{display:inline-block;padding-block:6px;margin-right:24px}

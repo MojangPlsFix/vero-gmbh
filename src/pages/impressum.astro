@@ -1,25 +1,7 @@
-<!doctype html>
-<html lang="de-AT">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impressum – Vero GmbH</title>
-<meta name="robots" content="noindex, follow">
-<meta name="author" content="AULA design">
-<meta name="theme-color" content="#0b1d30">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<a class="skip" href="#inhalt">Zum Inhalt springen</a>
-
-<header class="kopf rand">
-  <a href="index.html"><img src="assets/img/vero-logo.png" alt="Vero GmbH, Startseite" width="420" height="331"></a>
-  <a class="tel" href="tel:+436641305323">+43 664 1305323</a>
-</header>
-
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout titel="Impressum | Vero GmbH" beschreibung="Impressum der Vero GmbH, Styria Strasse 6, 8042 Graz." pfad="impressum.html">
 <main id="inhalt" class="legal rand">
   <div>
     <h1>Impressum</h1>
@@ -60,12 +42,4 @@
   </section>
 
 </main>
-
-<footer class="fuss rand">
-  <p>© <span data-year>2026</span> Vero GmbH, Graz</p>
-  <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
-</footer>
-
-<script src="assets/js/main.js" defer></script>
-</body>
-</html>
+</Layout>

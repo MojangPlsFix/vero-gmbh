@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { firma, leistungen } from '../data/firma.js';
+
+const url = Astro.site.href;
+const basis = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const beschreibung = `Die Vero GmbH in Graz findet Fachkräfte und Helfer für Ihren Betrieb oder stellt Ihre Mitarbeitenden im Payrolling an. Tel. ${firma.telefon}`;
+
+// Strukturierte Daten für Google: Unternehmen und seine zwei Dienstleistungen
+const daten = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EmploymentAgency',
+      '@id': `${url}#firma`,
+      name: firma.name,
+      url,
+      logo: `${url}apple-touch-icon.png`,
+      image: `${url}og.png`,
+      telephone: firma.telefon,
+      email: firma.email,
+      vatID: firma.uid,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: firma.strasse,
+        postalCode: firma.plz,
+        addressLocality: firma.ort,
+        addressRegion: 'Steiermark',
+        addressCountry: 'AT',
+      },
+      makesOffer: leistungen.map((l) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: l.name, description: l.text },
+      })),
+    },
+    { '@type': 'WebSite', '@id': `${url}#website`, url, name: firma.name, inLanguage: 'de-AT', publisher: { '@id': `${url}#firma` } },
+  ],
+};
+---
+<Layout titel="Personalbereitstellung und Payrolling in Graz | Vero GmbH" beschreibung={beschreibung} daten={daten}>
+<main id="inhalt">
+
+  <section class="intro rand">
+    <h1><span>Sie brauchen Personal.</span> <span>Wir stellen es an.</span></h1>
+    <div>
+      <p>Die Vero GmbH in Graz macht zwei Dinge: Personalbereitstellung, auch Arbeitskräfteüberlassung genannt, und Payrolling.</p>
+      <a class="knopf" href="#kontakt">Anfrage senden</a>
+    </div>
+  </section>
+
+  <div class="teile" id="leistungen">
+    {leistungen.map((l) => (
+      <section class={l.farbe}>
+        <h2>{l.name}</h2>
+        <p>{l.text}</p>
+        <h3>Das machen wir</h3>
+        <ul>{l.wir.map((x) => <li>{x}</li>)}</ul>
+        <h3>Das bleibt bei Ihnen</h3>
+        <ul>{l.sie.map((x) => <li>{x}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+
+  <section class="kontakt rand" id="kontakt">
+    <div>
+      <h2>Rufen Sie an oder schreiben Sie uns</h2>
+      <p>Sie haben eine feste Ansprechperson und klare Konditionen ohne versteckte Kosten. Dokumente tauschen wir online aus.</p>
+      <address>
+        <a class="gross" href={firma.telLink}>{firma.telefon}</a>
+        <a href={`mailto:${firma.email}`}>{firma.email}</a>
+        <span>{firma.strasse}, {firma.plz} {firma.ort}</span>
+      </address>
+    </div>
+
+    <!-- Kein Server nötig: Das Formular öffnet das E-Mail-Programm mit der fertigen Nachricht. -->
+    <form id="anfrage" action={`mailto:${firma.email}`} method="post" enctype="text/plain" data-an={firma.email}>
+      <label for="name">Name
+        <input id="name" name="Name" type="text" required maxlength="120" autocomplete="name"></label>
+      <label for="firma">Firma (freiwillig)
+        <input id="firma" name="Firma" type="text" maxlength="160" autocomplete="organization"></label>
+      <label class="breit" for="telefon">Telefon (freiwillig)
+        <input id="telefon" name="Telefon" type="tel" maxlength="60" autocomplete="tel"></label>
+      <label class="breit" for="nachricht">Worum geht es?
+        <textarea id="nachricht" name="Nachricht" rows="4" required maxlength="1500"></textarea></label>
+      <div class="breit senden">
+        <button class="knopf" type="submit">E-Mail öffnen</button>
+        <small>Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht, Sie müssen sie nur noch absenden. <a href={`${basis}datenschutz.html`}>Datenschutz</a></small>
+      </div>
+      <div class="breit hilfe" id="hilfe" role="status" hidden>
+        <p>Es hat sich nichts geöffnet? Kopieren Sie den Text und senden Sie ihn an <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
+        <button class="knopf" type="button" id="kopieren">Text kopieren</button>
+      </div>
+    </form>
+  </section>
+
+</main>
+</Layout>
+
+<script>
+  const form = document.getElementById('anfrage') as HTMLFormElement;
+  const hilfe = document.getElementById('hilfe')!;
+  const kopieren = document.getElementById('kopieren')!;
+
+  const text = () => {
+    const w = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const absender = [w.Name, w.Firma, w.Telefon && `Telefon: ${w.Telefon}`].filter(Boolean).join('\n');
+    return `${w.Nachricht}\n\n${absender}`;
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const w = new FormData(form);
+    const betreff = `Anfrage von ${w.get('Firma') || w.get('Name')}`;
+    const zeilen = text().replace(/\r?\n/g, '\r\n');
+    location.href = `mailto:${form.dataset.an}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(zeilen)}`;
+    hilfe.hidden = false;
+    kopieren.textContent = 'Text kopieren';
+  });
+
+  kopieren.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text());
+      kopieren.textContent = 'Kopiert';
+    } catch {
+      (document.getElementById('nachricht') as HTMLTextAreaElement).select();
+      kopieren.textContent = 'Bitte mit Strg+C kopieren';
+    }
+  });
+</script>
