@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vero GmbH, Brandbook</title>
+<style>
+@font-face{font-family:"Vero Sans";src:url(../src/assets/vero-sans.woff2) format("woff2");font-weight:400 640;font-stretch:100% 125%}
+@page{size:297mm 210mm;margin:0}
+:root{--navy:#0b1d30;--gold:#dcb24a;--gold-hell:#f0cd6f;--linie:#c6ccd2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#dfe3e7;color:var(--navy);font:4.4mm/1.45 "Vero Sans",Arial,sans-serif}
+.seite{position:relative;width:297mm;height:210mm;margin:8mm auto;padding:18mm 20mm;background:#fff;overflow:hidden;break-after:page}
+.seite:last-child{break-after:auto}
+@media print{body{background:none}.seite{margin:0}}
+h1,h2{font-weight:560;font-stretch:125%;letter-spacing:-.01em;line-height:1.1}
+h1{font-size:17mm}
+h2{font-size:11mm;margin-bottom:5mm}
+h3{font-size:4.4mm;font-weight:640;margin-bottom:1mm}
+.vor{max-width:170mm;margin-bottom:9mm;font-size:5mm}
+.nr{position:absolute;right:20mm;bottom:9mm;font-size:3.4mm}
+.fussz{position:absolute;left:20mm;bottom:9mm;font-size:3.4mm}
+.dunkel{background:var(--navy);color:#fff}
+.gitter{display:grid;gap:8mm}
+.z2{grid-template-columns:1fr 1fr}.z3{grid-template-columns:repeat(3,1fr)}.z4{grid-template-columns:repeat(4,1fr)}
+.feld{display:flex;align-items:center;justify-content:center;height:48mm;border:.3mm solid var(--linie);margin-bottom:2.5mm}
+.feld img{height:32mm}
+.feld.navy{background:var(--navy);border-color:var(--navy)}.feld.goldf{background:var(--gold);border-color:var(--gold)}
+small{font-size:3.6mm;line-height:1.4;display:block}
+ul{list-style:none}li{padding:2mm 0;border-bottom:.3mm solid var(--linie)}
+
+.titel .v{position:absolute;inset:0;background:var(--gold);clip-path:polygon(83% 0,100% 0,100% 100%,67% 100%)}
+.titel img{height:52mm;position:relative}
+.titel h1{position:absolute;left:20mm;bottom:38mm}
+.titel p{position:absolute;left:20mm;bottom:24mm;font-size:5.4mm}
+
+.raum{position:relative;display:inline-block;padding:14mm;border:.3mm dashed var(--navy)}
+.raum img{display:block;height:58mm}
+.raum .innen{position:absolute;inset:14mm;border:.3mm solid var(--gold)}
+.raum b{position:absolute;font-size:4mm;font-weight:640}
+.min{display:flex;align-items:flex-end;gap:12mm;margin-top:4mm}
+
+.nein .feld{position:relative;height:40mm;overflow:hidden}.nein .feld img{height:27mm}
+.nein .feld::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.2mm;background:#b3261e}
+
+.farbe{height:62mm;padding:5mm;display:flex;align-items:flex-end;margin-bottom:3mm;border:.3mm solid transparent;font-size:6mm;font-weight:560;font-stretch:125%}
+table{border-collapse:collapse;width:100%;font-size:3.7mm}
+td{padding:.8mm 0;vertical-align:top}td:first-child{width:14mm;font-weight:640}
+.kontrast{display:grid;grid-template-columns:repeat(4,1fr);gap:8mm;margin-top:7mm}
+.kontrast div{padding:3mm 4mm;font-weight:600;border:.3mm solid var(--linie)}
+.kontrast small{font-weight:400;font-size:3.4mm}
+
+.probe{border-top:.3mm solid var(--linie);padding:3mm 0;display:grid;grid-template-columns:62mm 1fr;align-items:baseline}
+.probe small{color:inherit}
+
+.strich{height:62mm;background:var(--navy);position:relative;overflow:hidden}
+.strich i{position:absolute;inset:0;background:var(--gold);clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%)}
+.knopf{display:inline-block;background:var(--navy);color:#fff;font-weight:600;padding:3.4mm 6mm;margin-right:4mm}
+.knopf.g{background:var(--gold);color:var(--navy)}
+.link{font-weight:560;font-stretch:125%;font-size:7.5mm;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1mm;text-underline-offset:.2em}
+
+.karte{width:85mm;height:55mm;position:relative;overflow:hidden;border:.3mm solid var(--linie);padding:7mm;font-size:3.2mm;line-height:1.5}
+.karte h3{font-size:4.6mm;font-stretch:125%;font-weight:560;margin:0}
+.karte .u{position:absolute;left:7mm;bottom:6mm}
+.karte.rueck{background:var(--navy);border-color:var(--navy);display:flex;align-items:center;padding-left:12mm}
+.karte.rueck i{position:absolute;inset:0;background:var(--gold);clip-path:polygon(84% 0,100% 0,100% 100%,67% 100%)}
+.karte.rueck img{height:33mm;position:relative}
+.signatur{border:.3mm solid var(--linie);padding:7mm;font:3.6mm/1.5 Arial,sans-serif;height:100%}
+.signatur img{height:17mm;display:block;margin:4mm 0}
+</style>
+</head>
+<body>
+
+<section class="seite dunkel titel">
+  <div class="v"></div>
+  <img src="logo/vero-logo-hell.svg" alt="Vero GmbH">
+  <h1>Brandbook</h1>
+  <p>Logo, Farben, Schrift und Anwendung. Stand Dezember 2026</p>
+</section>
+
+<section class="seite">
+  <h2>Logo</h2>
+  <p class="vor">Das Logo besteht aus dem V mit goldenem Band, dem Schriftzug und der Zeile GMBH. Die farbige Fassung ist der Normalfall, die anderen gibt es für Fälle, in denen sie nicht funktioniert.</p>
+  <div class="gitter z3">
+    <div><div class="feld"><img src="logo/vero-logo.svg" alt=""></div><h3>Farbig</h3><small>Für weiße und sehr helle Flächen.<br>vero-logo.svg, vero-logo.png</small></div>
+    <div><div class="feld navy"><img src="logo/vero-logo-hell.svg" alt=""></div><h3>Hell</h3><small>Für Navy und andere dunkle Flächen.<br>vero-logo-hell.svg, vero-logo-hell.png</small></div>
+    <div><div class="feld goldf"><img src="logo/vero-logo-navy.svg" alt=""></div><h3>Einfarbig</h3><small>Für Gold, Stempel, Gravur und Schwarz-Weiß-Druck.<br>vero-logo-navy.svg, vero-logo-weiss.svg</small></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:7mm;margin-top:7mm">
+    <img src="logo/vero-symbol.svg" alt="" style="height:17mm">
+    <div><h3>Symbol</h3><small>Das V allein, für Profilbilder, Browser-Tab und sehr kleine Flächen. vero-symbol.svg, vero-symbol-hell.svg, vero-symbol.png</small></div>
+  </div>
+  <span class="fussz">Vero GmbH, Brandbook</span><span class="nr">2</span>
+</section>
+
+<section class="seite">
+  <h2>Schutzraum und Mindestgröße</h2>
+  <p class="vor">Rund um das Logo bleibt Platz frei, mindestens so viel wie die Höhe des E im Schriftzug. In diesem Bereich stehen kein Text, kein Bild und kein Rand.</p>
+  <div class="gitter z2" style="align-items:center">
+    <div><div class="raum"><span class="innen"></span><img src="logo/vero-logo.svg" alt=""><b style="top:4.5mm;left:50%">E</b><b style="left:5.5mm;top:50%">E</b><b style="right:5.5mm;top:50%">E</b><b style="bottom:4.5mm;left:50%">E</b></div></div>
+    <div>
+      <h3>Mindestgröße Logo</h3><p>25 mm breit im Druck, 90 Pixel am Bildschirm. Darunter ist die Zeile GMBH nicht mehr lesbar.</p>
+      <h3 style="margin-top:6mm">Mindestgröße Symbol</h3><p>6 mm breit im Druck, 16 Pixel am Bildschirm.</p>
+      <div class="min"><div><img src="logo/vero-logo.svg" alt="" style="width:25mm"><small>25 mm</small></div><div><img src="logo/vero-symbol.svg" alt="" style="width:6mm"><small>6 mm</small></div></div>
+    </div>
+  </div>
+  <span class="fussz">Vero GmbH, Brandbook</span><span class="nr">3</span>
+</section>
+
+<section class="seite nein">
+  <h2>So nicht</h2>
+  <p class="vor">Das Logo wird immer unverändert aus den Dateien im Ordner <b>logo</b> übernommen, nie nachgebaut.</p>
+  <div class="gitter z3" style="gap:6mm 8mm">
+    <div><div class="feld"><img src="logo/vero-logo.svg" alt="" style="transform:scale(1.7,.8)"></div><small>Nicht verzerren</small></div>
+    <div><div class="feld"><img src="logo/vero-logo.svg" alt="" style="transform:rotate(-14deg)"></div><small>Nicht drehen</small></div>
+    <div><div class="feld"><img src="logo/vero-logo.svg" alt="" style="filter:hue-rotate(150deg) saturate(1.6)"></div><small>Nicht umfärben</small></div>
+    <div><div class="feld navy"><img src="logo/vero-logo.svg" alt=""></div><small>Farbige Fassung nicht auf dunklen Flächen</small></div>
+    <div><div class="feld goldf"><img src="logo/vero-logo.svg" alt=""></div><small>Farbige Fassung nicht auf Gold, das Band geht unter</small></div>
+    <div><div class="feld"><img src="logo/vero-logo.svg" alt="" style="filter:drop-shadow(2mm 2mm 1.2mm #0009)"></div><small>Keine Schatten oder Effekte</small></div>
+  </div>
+  <span class="fussz">Vero GmbH, Brandbook</span><span class="nr">4</span>
+</section>
+
+<section class="seite">
+  <h2>Farben</h2>
+  <div class="gitter z4">
+    <div><div class="farbe dunkel">Navy</div><table><tr><td>HEX</td><td>#0B1D30</td></tr><tr><td>RGB</td><td>11, 29, 48</td></tr><tr><td>CMYK</td><td>77, 40, 0, 81</td></tr></table><small>Text und große Flächen</small></div>
+    <div><div class="farbe" style="background:var(--gold)">Gold</div><table><tr><td>HEX</td><td>#DCB24A</td></tr><tr><td>RGB</td><td>220, 178, 74</td></tr><tr><td>CMYK</td><td>0, 19, 66, 14</td></tr></table><small>Akzente und Flächen</small></div>
+    <div><div class="farbe" style="background:var(--gold-hell)">Gold hell</div><table><tr><td>HEX</td><td>#F0CD6F</td></tr><tr><td>RGB</td><td>240, 205, 111</td></tr><tr><td>CMYK</td><td>0, 15, 54, 6</td></tr></table><small>Überschriften auf Navy</small></div>
+    <div><div class="farbe" style="border-color:var(--linie)">Weiß</div><table><tr><td>HEX</td><td>#FFFFFF</td></tr><tr><td>RGB</td><td>255, 255, 255</td></tr><tr><td>CMYK</td><td>0, 0, 0, 0</td></tr></table><small>Hintergrund</small></div>
+  </div>
+  <div class="kontrast">
+    <div>Navy auf Weiß<small>Kontrast 17,0. Für jeden Text</small></div>
+    <div class="dunkel" style="color:var(--gold)">Gold auf Navy<small style="color:#fff">Kontrast 8,5. Für jeden Text</small></div>
+    <div style="background:var(--gold)">Navy auf Gold<small>Kontrast 8,5. Für jeden Text</small></div>
+    <div style="color:var(--gold)">Gold auf Weiß<small style="color:var(--navy)">Kontrast 2,0. Nie für Text</small></div>
+  </div>
+  <p style="margin-top:6mm"><small>Die CMYK-Werte sind aus RGB berechnet und nur Richtwerte. Vor dem ersten Druck mit der Druckerei abstimmen und einen Probedruck machen. Die Verläufe gehören nur ins Logo, Flächen sind einfarbig.</small></p>
+  <span class="fussz">Vero GmbH, Brandbook</span><span class="nr">5</span>
+</section>
+
+<section class="seite">
+  <h2>Schrift</h2>
+  <p class="vor">Hausschrift ist Zalando Sans, kostenlos und auch für Firmen frei nutzbar (SIL Open Font License). In Überschriften läuft sie breit wie der Schriftzug im Logo, im Text normal.</p>
+  <div class="probe"><small><b>Überschrift</b><br>Breite 125 %, Stärke 560</small><span style="font-size:12mm;line-height:1.1;font-weight:560;font-stretch:125%">Wir passen uns an.</span></div>
+  <div class="probe"><small><b>Zwischentitel</b><br>Breite 125 %, Stärke 560</small><span style="font-size:7.5mm;font-weight:560;font-stretch:125%">Unsere Leistungen für Unternehmen</span></div>
+  <div class="probe"><small><b>Hervorhebung</b><br>Breite 100 %, Stärke 600</small><span style="font-weight:600;font-size:5mm">Persönlich, digital und transparent.</span></div>
+  <div class="probe"><small><b>Fließtext</b><br>Breite 100 %, Stärke 400, Zeilenabstand 1,5</small><span style="font-size:5mm">Wir übernehmen die gesamte Abwicklung Ihrer Lohnbuchhaltung.</span></div>
+  <div class="probe" style="border-bottom:.3mm solid var(--linie);font-family:Arial,sans-serif"><small><b>Ersatzschrift</b><br>Arial</small><span style="font-size:5mm">Für E-Mails, Word und PowerPoint, wenn Zalando Sans fehlt.</span></div>
+  <p style="margin-top:6mm"><small>Bezug: github.com/zalando/sans. Die Datei vero-sans.woff2 der Website enthält nur die dort gebrauchten Zeichen und eignet sich nicht für andere Zwecke.</small></p>
+  <span class="fussz">Vero GmbH, Brandbook</span><span class="nr">6</span>
+</section>
+
+<section class="seite">
+  <h2>Gestaltung und Sprache</h2>
+  <div class="gitter z2">
+    <div>
+      <div class="strich"><i></i></div>
+      <h3 style="margin-top:4mm">Der schräge Schnitt</h3>
+      <p>Navy und Gold treffen in einer Schräge aufeinander, die nach rechts oben läuft wie der rechte Strich im V. Ein Schnitt pro Fläche genügt.</p>
+      <p style="margin-top:7mm"><span class="knopf">Anfrage senden</span><span class="knopf g">Anfrage senden</span></p>
+      <p style="margin-top:6mm"><span class="link">+43 664 5198260</span></p>
+      <small style="margin-top:3mm">Ecken sind gerade, nie gerundet. Keine Schatten. Wichtige Links bekommen einen goldenen Strich.</small>
+    </div>
+    <div>
+      <h3>So klingt Vero</h3>
+      <ul>
+        <li><b>Persönlich:</b> Wir sprechen Menschen mit „Sie“ an und reden von „wir“.</li>
+        <li><b>Klar:</b> Kurze Sätze, bekannte Wörter, keine Werbefloskeln.</li>
+        <li><b>Konkret:</b> Wir sagen, was wir tun und wie man uns erreicht.</li>
+      </ul>
+      <h3 style="margin-top:7mm">Schreibweisen</h3>
+      <ul>
+        <li><b>Vero GmbH</b>, im Text nicht „VERO“ oder „Vero Gmbh“</li>
+        <li><b>+43 664 5198260</b>, immer mit Landesvorwahl</li>
+        <li><b>office@vero-gmbh.at</b> und <b>www.vero-gmbh.at</b>, klein geschrieben</li>
+        <li><b>Privat-Service</b> und <b>Payrolling</b> wie hier</li>
+      </ul>
+    </div>
+  </div>
+  <span class="fussz">Vero GmbH, Brandbook</span><span class="nr">7</span>
+</section>
+
+<section class="seite">
+  <h2>Anwendung</h2>
+  <p class="vor">Beispiele als Vorlage für eigene Drucksorten.</p>
+  <div class="gitter" style="grid-template-columns:85mm 1fr;gap:8mm 16mm">
+    <div>
+      <div class="karte"><h3>Andrea Kölli</h3>Geschäftsführung<div class="u">+43 664 5198260<br>office@vero-gmbh.at<br>www.vero-gmbh.at<br>Styria Strasse 6, 8042 Graz</div><img src="logo/vero-symbol.svg" alt="" style="position:absolute;right:7mm;top:7mm;height:11mm"></div>
+      <div class="karte rueck" style="margin-top:6mm"><i></i><img src="logo/vero-logo-hell.svg" alt=""></div>
+      <small style="margin-top:2.5mm">Visitenkarte, 85 × 55 mm</small>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div class="signatur" style="flex:1;height:auto">Mit freundlichen Grüßen<br><br><b>Andrea Kölli</b><br>Geschäftsführung<img src="logo/vero-logo.svg" alt=""><b>Vero GmbH</b><br>Styria Strasse 6, 8042 Graz<br>Telefon +43 664 5198260<br>office@vero-gmbh.at, www.vero-gmbh.at<br><br><span style="font-size:3mm">Gesellschaft mit beschränkter Haftung, Sitz Graz, FN 685617 k<br>Landesgericht für Zivilrechtssachen Graz, UID ATU83702423</span></div>
+      <small style="margin-top:2.5mm">E-Mail-Signatur in Arial, Logo als PNG einfügen</small>
+    </div>
+  </div>
+  <span class="fussz">Vero GmbH, Brandbook</span><span class="nr">8</span>
+</section>
+
+</body>
+</html>

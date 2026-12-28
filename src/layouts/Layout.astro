@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/vero-logo.png';
+import logo from '../../marke/logo/vero-logo.svg';
 import schrift from '../assets/vero-sans.woff2?url';
 import { firma } from '../data/firma.js';
 import '../styles/global.css';
@@ -31,7 +30,8 @@ const bild = new URL('og.png', Astro.site).href;
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo der Vero GmbH, Vermittlung und Überlassung von Arbeitskräften">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href={`${basis}favicon.png`}>
+<link rel="icon" type="image/png" sizes="64x64" href={`${basis}favicon.png`}>
+<link rel="icon" type="image/svg+xml" href={`${basis}favicon.svg`}>
 <link rel="apple-touch-icon" href={`${basis}apple-touch-icon.png`}>
 <link rel="preload" href={schrift} as="font" type="font/woff2" crossorigin>
 {daten && <script type="application/ld+json" is:inline set:html={JSON.stringify(daten).replace(/</g, '\\u003c')} />}
@@ -40,7 +40,7 @@ const bild = new URL('og.png', Astro.site).href;
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf rand">
-  <a href={basis}><Image src={logo} alt="Vero GmbH, Startseite" width={132} densities={[1, 2, 3]} loading="eager" decoding="sync" /></a>
+  <a href={basis}><img src={logo.src} alt="Vero GmbH, Startseite" width="132" height="104"></a>
   <div class="direkt">
     <a href={firma.telLink}>{firma.telefon}</a>
     <a href={`mailto:${firma.email}`}>{firma.email}</a>

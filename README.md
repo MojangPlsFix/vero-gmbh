@@ -22,6 +22,12 @@ Der Entwicklungsserver führt kein PHP aus. Das Formular lässt sich nur auf ein
 | Weiterleitung auf HTTPS, 404-Seite, Sperre von `/stats/` | `public/.htaccess` |
 | Farben und Layout | `src/styles/global.css` |
 | Titel, Vorschaubild, Meta-Angaben | `src/layouts/Layout.astro` |
+| Logo in allen Fassungen, Brandbook | `marke/` |
+| Symbol im Browser-Tab | `public/favicon.svg`, `public/favicon.png` |
+
+## Brandbook
+
+`marke/brandbook.pdf` ist die Fassung zum Weitergeben, `marke/brandbook.html` die Quelle. Nach Änderungen die HTML-Datei in Chrome öffnen und als PDF drucken (Hintergrundgrafiken einschalten). Der Ordner `marke/` wird nicht auf die Website übertragen, nur das Logo im Kopfbereich kommt von dort.
 
 ## Veröffentlichen
 
