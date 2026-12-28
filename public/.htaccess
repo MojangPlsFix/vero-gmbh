@@ -3,4 +3,7 @@ RewriteEngine on
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Besucherstatistik von World4You enthält IP-Adressen und darf nicht öffentlich sein
+RewriteRule ^stats(/|$) - [R=404,L]
+
 ErrorDocument 404 /404.html

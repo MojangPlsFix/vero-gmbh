@@ -19,7 +19,7 @@ Der Entwicklungsserver führt kein PHP aus. Das Formular lässt sich nur auf ein
 | Startseite | `src/pages/index.astro` |
 | Impressum, Datenschutz | `src/pages/impressum.astro`, `src/pages/datenschutz.astro` |
 | Kontaktformular: Prüfung, Empfänger | `public/kontakt.php` |
-| Weiterleitung auf HTTPS, 404-Seite | `public/.htaccess` |
+| Weiterleitung auf HTTPS, 404-Seite, Sperre von `/stats/` | `public/.htaccess` |
 | Farben und Layout | `src/styles/global.css` |
 | Titel, Vorschaubild, Meta-Angaben | `src/layouts/Layout.astro` |
 
