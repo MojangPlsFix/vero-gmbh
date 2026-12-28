@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { firma, formular } from '../data/firma.js';
 ---
 <Layout titel="Datenschutzerklärung | Vero GmbH" beschreibung="Wie die Vero GmbH in Graz personenbezogene Daten auf dieser Website verarbeitet." pfad="datenschutz.html">
 <main id="inhalt" class="legal rand">
@@ -10,7 +11,7 @@ import Layout from '../layouts/Layout.astro';
 
   <section>
     <h2>1. Verantwortlicher</h2>
-    <p>Vero GmbH<br>Styria Strasse 6, 8042 Graz, Österreich<br>Tel: <a href="tel:+436641305323">+43 664 1305323</a><br>E-Mail: <a href="mailto:office@vero-gmbh.at">office@vero-gmbh.at</a></p>
+    <p>Vero GmbH<br>Styria Strasse 6, 8042 Graz, Österreich<br>Tel: <a href={firma.telLink}>{firma.telefon}</a><br>E-Mail: <a href="mailto:office@vero-gmbh.at">office@vero-gmbh.at</a></p>
   </section>
 
   <section>
@@ -28,7 +29,9 @@ import Layout from '../layouts/Layout.astro';
 
   <section>
     <h2>3. Kontaktformular, E-Mail und Telefon</h2>
-    <p>Wenn Sie uns über das Kontaktformular, per E-Mail oder telefonisch kontaktieren, verarbeiten wir die von Ihnen angegebenen Daten (Name, Firma, E-Mail-Adresse, Telefonnummer und Nachricht), um Ihre Anfrage zu bearbeiten und Ihnen zu antworten. Das Kontaktformular öffnet Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht. Die Website selbst überträgt und speichert Ihre Angaben nicht.</p>
+    <p>Wenn Sie uns über das Kontaktformular, per E-Mail oder telefonisch kontaktieren, verarbeiten wir die von Ihnen angegebenen Daten (Vor- und Nachname, Firma, E-Mail-Adresse, Telefonnummer, Rückrufwunsch und Nachricht), um Ihre Anfrage zu bearbeiten und Ihnen zu antworten. {formular.url
+      ? `Die Angaben aus dem Kontaktformular werden verschlüsselt an unseren Dienstleister ${formular.anbieter} übertragen, der sie uns per E-Mail zustellt.`
+      : 'Das Kontaktformular öffnet Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht. Die Website selbst überträgt und speichert Ihre Angaben nicht.'}</p>
     <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf einen Vertrag oder vorvertragliche Maßnahmen abzielt, und im Übrigen unser berechtigtes Interesse an der Beantwortung von Anfragen gemäß Art. 6 Abs. 1 lit. f DSGVO. Ihre Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
   </section>
 

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { firma } from '../data/firma.js';
 ---
 <Layout titel="Impressum | Vero GmbH" beschreibung="Impressum der Vero GmbH, Styria Strasse 6, 8042 Graz." pfad="impressum.html">
 <main id="inhalt" class="legal rand">
@@ -11,7 +12,7 @@ import Layout from '../layouts/Layout.astro';
 
   <dl>
     <dt>Unternehmen</dt><dd>Vero GmbH, Gesellschaft mit beschränkter Haftung</dd>
-    <dt>Telefon</dt><dd><a href="tel:+436641305323">+43 664 1305323</a></dd>
+    <dt>Telefon</dt><dd><a href={firma.telLink}>{firma.telefon}</a></dd>
     <dt>E-Mail</dt><dd><a href="mailto:office@vero-gmbh.at">office@vero-gmbh.at</a></dd>
     <dt>Firmensitz</dt><dd>Graz</dd>
     <dt>Büroadresse</dt><dd>Styria Strasse 6, 8042 Graz, Österreich</dd>
@@ -20,7 +21,7 @@ import Layout from '../layouts/Layout.astro';
     <dt>UID-Nummer</dt><dd>ATU83702423</dd>
     <dt>Steuernummer</dt><dd>68 052/0319</dd>
     <dt>Geschäftsführung</dt><dd>Andrea Kölli</dd>
-    <dt>Unternehmensgegenstand</dt><dd>Personalbereitstellung und Payrolling</dd>
+    <dt>Unternehmensgegenstand</dt><dd>{firma.gegenstand}</dd>
     <dt>Gewerbebehörde</dt><dd>Magistrat Graz</dd>
     <dt>Kammerzugehörigkeit</dt><dd>Wirtschaftskammer Steiermark</dd>
     <dt>Rechtsvorschriften</dt><dd>Gewerbeordnung (GewO), Arbeitskräfteüberlassungsgesetz (AÜG), abrufbar unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></dd>
@@ -28,7 +29,7 @@ import Layout from '../layouts/Layout.astro';
 
   <section>
     <h2>Offenlegung gemäß § 25 Mediengesetz</h2>
-    <p>Medieninhaberin: Vero GmbH, Styria Strasse 6, 8042 Graz. Unternehmensgegenstand: Personalbereitstellung und Payrolling. Grundlegende Richtung der Website: Information über die Dienstleistungen der Vero GmbH.</p>
+    <p>Medieninhaberin: Vero GmbH, Styria Strasse 6, 8042 Graz. Unternehmensgegenstand: {firma.gegenstand}. Grundlegende Richtung der Website: Information über die Dienstleistungen der Vero GmbH.</p>
   </section>
 
   <section>

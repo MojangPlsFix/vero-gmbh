@@ -1,12 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { firma, leistungen } from '../data/firma.js';
+import { firma, formular, payrolling, unternehmen, privat } from '../data/firma.js';
 
 const url = Astro.site.href;
 const basis = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const beschreibung = `Die Vero GmbH in Graz findet Fachkräfte und Helfer für Ihren Betrieb oder stellt Ihre Mitarbeitenden im Payrolling an. Tel. ${firma.telefon}`;
+const beschreibung = `Arbeitnehmerüberlassung, Personalvermittlung, Interimsmanagement und Payrolling für Unternehmen, dazu Privat-Service. Vero GmbH in Graz, ${firma.telefon}`;
+const leistungen = [
+  ...unternehmen.map((name) => ({ name })),
+  { name: 'Payrolling', description: payrolling },
+  { name: 'Privat-Service', description: privat.text },
+];
+const direkt = Boolean(formular.url);
 
-// Strukturierte Daten für Google: Unternehmen und seine zwei Dienstleistungen
+// Strukturierte Daten für Google: Unternehmen und seine Leistungen
 const daten = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -30,41 +36,43 @@ const daten = {
       },
       makesOffer: leistungen.map((l) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: l.name, description: l.text },
+        itemOffered: { '@type': 'Service', ...l },
       })),
     },
     { '@type': 'WebSite', '@id': `${url}#website`, url, name: firma.name, inLanguage: 'de-AT', publisher: { '@id': `${url}#firma` } },
   ],
 };
 ---
-<Layout titel="Personalbereitstellung und Payrolling in Graz | Vero GmbH" beschreibung={beschreibung} daten={daten}>
+<Layout titel="Vermittlung und Überlassung von Arbeitskräften | Vero GmbH Graz" beschreibung={beschreibung} daten={daten}>
 <main id="inhalt">
 
   <section class="intro rand">
-    <h1><span>Sie brauchen Personal.</span> <span>Wir stellen es an.</span></h1>
+    <h1>Vermittlung und Überlassung von Arbeitskräften</h1>
     <div>
-      <p>Die Vero GmbH in Graz macht zwei Dinge: Personalbereitstellung, auch Arbeitskräfteüberlassung genannt, und Payrolling.</p>
-      <a class="knopf" href="#kontakt">Anfrage senden</a>
+      <h2>Payrolling</h2>
+      <p>{payrolling}</p>
+      <p><span>Persönlich, digital und transparent.</span> <span>Wir passen uns an.</span></p>
     </div>
   </section>
 
   <div class="teile" id="leistungen">
-    {leistungen.map((l) => (
-      <section class={l.farbe}>
-        <h2>{l.name}</h2>
-        <p>{l.text}</p>
-        <h3>Das machen wir</h3>
-        <ul>{l.wir.map((x) => <li>{x}</li>)}</ul>
-        <h3>Das bleibt bei Ihnen</h3>
-        <ul>{l.sie.map((x) => <li>{x}</li>)}</ul>
-      </section>
-    ))}
+    <section class="navy">
+      <h2>Unsere Leistungen für Unternehmen</h2>
+      <ul>{unternehmen.map((l) => <li>{l}</li>)}</ul>
+      <a class="knopf" href="#kontakt" data-als="Unternehmen">Anfrage als Unternehmen</a>
+    </section>
+    <section class="gold">
+      <h2>Privat-Service</h2>
+      <p>{privat.text}</p>
+      <h3>Ein kleines Beispiel</h3>
+      <p>{privat.beispiel}</p>
+      <a class="knopf" href="#kontakt" data-als="Privatperson">Anfrage als Privatperson</a>
+    </section>
   </div>
 
   <section class="kontakt rand" id="kontakt">
     <div>
-      <h2>Rufen Sie an oder schreiben Sie uns</h2>
-      <p>Sie haben eine feste Ansprechperson und klare Konditionen ohne versteckte Kosten. Dokumente tauschen wir online aus.</p>
+      <h2>Kontakt</h2>
       <address>
         <a class="gross" href={firma.telLink}>{firma.telefon}</a>
         <a href={`mailto:${firma.email}`}>{firma.email}</a>
@@ -72,49 +80,128 @@ const daten = {
       </address>
     </div>
 
-    <!-- Kein Server nötig: Das Formular öffnet das E-Mail-Programm mit der fertigen Nachricht. -->
-    <form id="anfrage" action={`mailto:${firma.email}`} method="post" enctype="text/plain" data-an={firma.email}>
-      <label for="name">Name
-        <input id="name" name="Name" type="text" required maxlength="120" autocomplete="name"></label>
-      <label for="firma">Firma (freiwillig)
-        <input id="firma" name="Firma" type="text" maxlength="160" autocomplete="organization"></label>
-      <label class="breit" for="telefon">Telefon (freiwillig)
-        <input id="telefon" name="Telefon" type="tel" maxlength="60" autocomplete="tel"></label>
-      <label class="breit" for="nachricht">Worum geht es?
-        <textarea id="nachricht" name="Nachricht" rows="4" required maxlength="1500"></textarea></label>
-      <div class="breit senden">
-        <button class="knopf" type="submit">E-Mail öffnen</button>
-        <small>Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht, Sie müssen sie nur noch absenden. <a href={`${basis}datenschutz.html`}>Datenschutz</a></small>
+    <div>
+      <form id="anfrage" action={formular.url || `mailto:${firma.email}`} method="post" enctype={direkt ? undefined : 'text/plain'} data-an={firma.email} data-direkt={direkt ? '' : undefined}>
+        <fieldset class="breit wahl">
+          <legend>Ich frage an als</legend>
+          <label><input type="radio" name="Anfrage als" value="Unternehmen" checked> Unternehmen</label>
+          <label><input type="radio" name="Anfrage als" value="Privatperson"> Privatperson</label>
+        </fieldset>
+        <label for="vorname">Vorname
+          <input id="vorname" name="Vorname" type="text" required maxlength="80" autocomplete="given-name"></label>
+        <label for="nachname">Nachname
+          <input id="nachname" name="Nachname" type="text" required maxlength="80" autocomplete="family-name"></label>
+        <label class="breit" for="firma" id="firma-feld">Firma (freiwillig)
+          <input id="firma" name="Firma" type="text" maxlength="160" autocomplete="organization"></label>
+        <label for="email">E-Mail
+          <input id="email" name="email" type="email" maxlength="160" autocomplete="email" aria-describedby="oder"></label>
+        <label for="telefon">Telefon
+          <input id="telefon" name="Telefon" type="tel" maxlength="60" autocomplete="tel" aria-describedby="oder"></label>
+        <div class="breit rueckruf">
+          <p id="oder" role="status">E-Mail oder Telefon, eines von beiden genügt.</p>
+          <label><input type="checkbox" id="rueckruf" name="Rückruf gewünscht" value="Ja"> Ich wünsche einen Rückruf</label>
+        </div>
+        <label class="breit" for="nachricht">Nachricht
+          <textarea id="nachricht" name="Nachricht" rows="4" required maxlength="1500"></textarea></label>
+        <!-- Spamschutz: bleibt für Menschen unsichtbar und leer -->
+        <div class="falle" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="breit senden">
+          <button class="knopf" type="submit" id="senden">{direkt ? 'Anfrage senden' : 'E-Mail öffnen'}</button>
+          <small>{direkt ? 'Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu bearbeiten.' : 'Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht, Sie müssen sie nur noch absenden.'} <a href={`${basis}datenschutz.html`}>Datenschutz</a></small>
+        </div>
+        <div class="breit hilfe" id="hilfe" role="status" hidden>
+          <p><span id="hilfe-text">Es hat sich nichts geöffnet?</span> Kopieren Sie den Text und senden Sie ihn an <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
+          <button class="knopf" type="button" id="kopieren">Text kopieren</button>
+        </div>
+      </form>
+      <div class="hilfe" id="danke" tabindex="-1" hidden>
+        <h3>Danke für Ihre Anfrage.</h3>
+        <p>Wir haben Ihre Nachricht erhalten und melden uns so bald wie möglich.</p>
       </div>
-      <div class="breit hilfe" id="hilfe" role="status" hidden>
-        <p>Es hat sich nichts geöffnet? Kopieren Sie den Text und senden Sie ihn an <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
-        <button class="knopf" type="button" id="kopieren">Text kopieren</button>
-      </div>
-    </form>
+    </div>
   </section>
 
 </main>
 </Layout>
 
 <script>
-  const form = document.getElementById('anfrage') as HTMLFormElement;
-  const hilfe = document.getElementById('hilfe')!;
-  const kopieren = document.getElementById('kopieren')!;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('anfrage');
+  const email = $<HTMLInputElement>('email');
+  const telefon = $<HTMLInputElement>('telefon');
+  const rueckruf = $<HTMLInputElement>('rueckruf');
+  const senden = $<HTMLButtonElement>('senden');
+  const kopieren = $<HTMLButtonElement>('kopieren');
+  const als = () => (form.elements.namedItem('Anfrage als') as RadioNodeList).value;
+
+  // Regeln: E-Mail oder Telefon genügt; mit Rückruf ist das Telefon Pflicht; Firma nur bei Unternehmen
+  const regeln = () => {
+    const tel = telefon.value.trim();
+    telefon.required = rueckruf.checked;
+    telefon.setCustomValidity(rueckruf.checked && !tel ? 'Für den Rückruf brauchen wir Ihre Telefonnummer.' : '');
+    if (!email.validity.typeMismatch) {
+      email.setCustomValidity(!rueckruf.checked && !email.value && !tel ? 'Bitte geben Sie E-Mail oder Telefon an.' : '');
+    } else email.setCustomValidity('');
+    const hinweis = rueckruf.checked ? 'Für den Rückruf brauchen wir Ihre Telefonnummer.' : 'E-Mail oder Telefon, eines von beiden genügt.';
+    if ($('oder').textContent !== hinweis) $('oder').textContent = hinweis;
+    const betrieb = als() === 'Unternehmen';
+    $('firma-feld').hidden = !betrieb;
+    $<HTMLInputElement>('firma').disabled = !betrieb;
+  };
+  form.addEventListener('input', regeln);
+  regeln();
+
+  // Die Knöpfe bei den Leistungen wählen gleich die passende Anfrage
+  document.querySelectorAll<HTMLElement>('[data-als]').forEach((a) =>
+    a.addEventListener('click', () => {
+      (form.elements.namedItem('Anfrage als') as RadioNodeList).value = a.dataset.als!;
+      regeln();
+    }));
 
   const text = () => {
     const w = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    const absender = [w.Name, w.Firma, w.Telefon && `Telefon: ${w.Telefon}`].filter(Boolean).join('\n');
-    return `${w.Nachricht}\n\n${absender}`;
+    return [
+      w.Nachricht, '',
+      `${w.Vorname} ${w.Nachname}`, w.Firma,
+      w.email && `E-Mail: ${w.email}`, w.Telefon && `Telefon: ${w.Telefon}`,
+      `Anfrage als: ${w['Anfrage als']}`, w['Rückruf gewünscht'] && 'Rückruf gewünscht: Ja',
+    ].filter((z, i) => i === 1 || z).join('\n');
   };
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const w = new FormData(form);
-    const betreff = `Anfrage von ${w.get('Firma') || w.get('Name')}`;
-    const zeilen = text().replace(/\r?\n/g, '\r\n');
-    location.href = `mailto:${form.dataset.an}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(zeilen)}`;
-    hilfe.hidden = false;
+  const zeigeHilfe = (satz: string) => {
+    $('hilfe-text').textContent = satz;
     kopieren.textContent = 'Text kopieren';
+    $('hilfe').hidden = false;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if ($<HTMLInputElement>('website').value) return;
+    const betreff = `Anfrage (${als()}): ${$<HTMLInputElement>('vorname').value} ${$<HTMLInputElement>('nachname').value}`;
+
+    if (!('direkt' in form.dataset)) {
+      location.href = `mailto:${form.dataset.an}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text().replace(/\r?\n/g, '\r\n'))}`;
+      zeigeHilfe('Es hat sich nichts geöffnet?');
+      return;
+    }
+
+    senden.disabled = true;
+    senden.textContent = 'Wird gesendet …';
+    $('hilfe').hidden = true;
+    try {
+      const daten = new FormData(form);
+      daten.delete('website');
+      const antwort = await fetch(form.action, { method: 'POST', body: daten, headers: { Accept: 'application/json' } });
+      if (!antwort.ok) throw new Error(String(antwort.status));
+      form.hidden = true;
+      $('danke').hidden = false;
+      $('danke').focus();
+    } catch {
+      zeigeHilfe('Das Senden hat leider nicht geklappt.');
+    } finally {
+      senden.disabled = false;
+      senden.textContent = 'Anfrage senden';
+    }
   });
 
   kopieren.addEventListener('click', async () => {
@@ -122,7 +209,7 @@ const daten = {
       await navigator.clipboard.writeText(text());
       kopieren.textContent = 'Kopiert';
     } catch {
-      (document.getElementById('nachricht') as HTMLTextAreaElement).select();
+      $<HTMLTextAreaElement>('nachricht').select();
       kopieren.textContent = 'Bitte mit Strg+C kopieren';
     }
   });

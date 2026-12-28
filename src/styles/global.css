@@ -13,7 +13,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:3px}
 h1,h2{font-weight:560;font-stretch:var(--breit);letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(29px,4.1vw,56px)}
+h1{font-size:clamp(28px,3.9vw,53px)}
 h1 span{display:block}
 h2{font-size:clamp(25px,2.7vw,37px)}
 h3{font-size:18px;font-weight:640}
@@ -28,7 +28,10 @@ h3{font-size:18px;font-weight:640}
 .tel:hover{text-decoration:underline}
 
 .intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px 48px;align-items:end;padding-block:clamp(44px,6vw,84px) clamp(44px,5vw,72px)}
-.intro p{font-size:20px;margin-bottom:22px}
+.intro h2{font-size:24px}
+.intro p{font-size:20px;line-height:1.45;margin-top:6px}
+.intro p+p{margin-top:14px;font-weight:600}
+.intro p span{display:inline-block}
 .knopf{display:inline-block;background:var(--navy);color:#fff;border:0;font:inherit;font-weight:600;padding:14px 24px;text-decoration:none;cursor:pointer}
 .knopf:hover{background:var(--gold);color:var(--navy)}
 .hilfe .knopf:hover{background:#fff}
@@ -42,7 +45,13 @@ h3{font-size:18px;font-weight:640}
 .teile p{margin-top:16px;font-size:20px;line-height:1.45}
 .teile h3{margin-top:28px}
 .navy h2,.navy h3{color:var(--gold-hell)}
-.teile ul{list-style:none;margin-top:4px}
+.teile h3+p{margin-top:4px}
+/* Die drei Leistungen groß gesetzt, getrennt durch Linien */
+.teile ul{list-style:none;margin-top:24px;border-top:1px solid #ffffff40}
+.teile li{font-size:clamp(20px,2vw,26px);font-weight:500;line-height:1.3;padding:16px 0;border-bottom:1px solid #ffffff40}
+.teile .knopf{margin-top:32px}
+.navy .knopf{background:var(--gold);color:var(--navy)}
+.navy .knopf:hover,.gold .knopf:hover{background:#fff;color:var(--navy)}
 
 .kontakt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px 80px;padding-block:clamp(56px,7vw,100px)}
 .kontakt h2+p{margin-top:16px}
@@ -51,13 +60,20 @@ address{font-style:normal;display:grid;justify-items:start;gap:8px;margin-top:28
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
 label{font-size:16px;font-weight:600}
 .breit{grid-column:1/-1}
-input,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:17px;font-weight:400;color:inherit;background:#fff;border:1.5px solid var(--navy);border-radius:0;padding:10px 12px;min-height:50px}
+input:not([type=radio],[type=checkbox]),textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:17px;font-weight:400;color:inherit;background:#fff;border:1.5px solid var(--navy);border-radius:0;padding:10px 12px;min-height:50px}
 textarea{resize:vertical}
+.wahl{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 28px}
+.wahl legend{font-size:16px;font-weight:600;padding:0}
+.wahl label,.rueckruf label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:17px;font-weight:400;cursor:pointer}
+.wahl input,.rueckruf input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--navy)}
+.rueckruf p{font-size:15px;margin-top:-8px}
+.falle{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
 .senden{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
 .senden small{flex:1 1 240px;font-size:15px;line-height:1.4}
 .hilfe{background:var(--gold);padding:18px 20px}
 .hilfe .knopf{margin-top:12px}
+#danke h3{font-size:22px}
 
 .fuss{background:var(--navy);color:#fff;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;justify-content:space-between;padding-block:24px}
 .fuss a{display:inline-block;padding-block:6px;margin-right:24px}
