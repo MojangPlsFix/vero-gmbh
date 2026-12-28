@@ -11,12 +11,14 @@ export const firma = {
   gegenstand: 'Vermittlung und Überlassung von Arbeitskräften, Interimsmanagement, Payrolling und Privat-Service',
 };
 
-// Direktversand des Kontaktformulars.
-// url: Adresse des Formulardienstes. Solange sie leer ist, öffnet das Formular das E-Mail-Programm.
-// anbieter: Name, Anschrift und Land des Dienstes, erscheint in der Datenschutzerklärung.
+// Wo die Website läuft: 'github' oder 'world4you'. Steuert den Hosting-Text in der Datenschutzerklärung,
+// beim Umzug also hier umstellen.
+export const hosting = 'github';
+
+// Direktversand des Kontaktformulars über ein Skript auf dem eigenen Webserver.
+// Solange url leer ist, öffnet das Formular das E-Mail-Programm. Die Datenschutzerklärung passt sich an.
 export const formular = {
   url: '',
-  anbieter: '',
 };
 
 // Texte von Vero, nur Rechtschreibung und Grammatik angepasst

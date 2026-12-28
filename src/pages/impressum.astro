@@ -6,41 +6,25 @@ import { firma } from '../data/firma.js';
 <main id="inhalt" class="legal rand">
   <div>
     <h1>Impressum</h1>
-    <p>Informationen gemäß § 5 E-Commerce-Gesetz, § 14 Unternehmensgesetzbuch und Offenlegung gemäß § 25 Mediengesetz</p>
+    <p>Angaben gemäß §&nbsp;5 E-Commerce-Gesetz (ECG) und §&nbsp;14 Unternehmensgesetzbuch (UGB) sowie Offenlegung gemäß §&nbsp;25 Mediengesetz (MedienG)</p>
   </div>
 
-
   <dl>
-    <dt>Unternehmen</dt><dd>Vero GmbH, Gesellschaft mit beschränkter Haftung</dd>
+    <dt>Diensteanbieterin und Medieninhaberin</dt><dd>{firma.name}</dd>
+    <dt>Rechtsform</dt><dd>Gesellschaft mit beschränkter Haftung</dd>
+    <dt>Sitz</dt><dd>{firma.ort}</dd>
+    <dt>Anschrift</dt><dd>{firma.strasse}, {firma.plz} {firma.ort}, Österreich</dd>
     <dt>Telefon</dt><dd><a href={firma.telLink}>{firma.telefon}</a></dd>
-    <dt>E-Mail</dt><dd><a href="mailto:office@vero-gmbh.at">office@vero-gmbh.at</a></dd>
-    <dt>Firmensitz</dt><dd>Graz</dd>
-    <dt>Büroadresse</dt><dd>Styria Strasse 6, 8042 Graz, Österreich</dd>
-    <dt>Firmenbuchnummer</dt><dd>FN685617k</dd>
-    <dt>Firmenbuchgericht</dt><dd>Landesgericht für Zivilrechtssachen Graz</dd>
-    <dt>UID-Nummer</dt><dd>ATU83702423</dd>
-    <dt>Steuernummer</dt><dd>68 052/0319</dd>
+    <dt>E-Mail</dt><dd><a href={`mailto:${firma.email}`}>{firma.email}</a></dd>
     <dt>Geschäftsführung</dt><dd>Andrea Kölli</dd>
     <dt>Unternehmensgegenstand</dt><dd>{firma.gegenstand}</dd>
-    <dt>Gewerbebehörde</dt><dd>Magistrat Graz</dd>
-    <dt>Kammerzugehörigkeit</dt><dd>Wirtschaftskammer Steiermark</dd>
-    <dt>Rechtsvorschriften</dt><dd>Gewerbeordnung (GewO), Arbeitskräfteüberlassungsgesetz (AÜG), abrufbar unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></dd>
+    <dt>Firmenbuchnummer</dt><dd>FN 685617 k</dd>
+    <dt>Firmenbuchgericht</dt><dd>Landesgericht für Zivilrechtssachen Graz</dd>
+    <dt>UID-Nummer</dt><dd>{firma.uid}</dd>
+    <dt>Aufsichtsbehörde</dt><dd>Magistrat Graz als Gewerbebehörde</dd>
+    <dt>Kammer</dt><dd>Mitglied der Wirtschaftskammer Steiermark</dd>
+    <dt>Reglementierte Gewerbe</dt><dd>Überlassung von Arbeitskräften und Arbeitsvermittlung, verliehen in Österreich</dd>
+    <dt>Anwendbare Vorschriften</dt><dd>Gewerbeordnung 1994 (GewO), Arbeitskräfteüberlassungsgesetz (AÜG) und Arbeitsmarktförderungsgesetz (AMFG), abrufbar im Rechtsinformationssystem des Bundes unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></dd>
   </dl>
-
-  <section>
-    <h2>Offenlegung gemäß § 25 Mediengesetz</h2>
-    <p>Medieninhaberin: Vero GmbH, Styria Strasse 6, 8042 Graz. Unternehmensgegenstand: {firma.gegenstand}. Grundlegende Richtung der Website: Information über die Dienstleistungen der Vero GmbH.</p>
-  </section>
-
-  <section>
-    <h2>Haftung für Inhalte und Links</h2>
-    <p>Die Inhalte dieser Website werden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Für Inhalte externer Websites, auf die wir verlinken, sind ausschließlich deren Betreiber verantwortlich.</p>
-  </section>
-
-  <section>
-    <h2>Urheberrecht</h2>
-    <p>Texte, Grafiken und Logo dieser Website sind urheberrechtlich geschützt. Eine Verwendung ist nur mit vorheriger schriftlicher Zustimmung der Vero GmbH zulässig.</p>
-  </section>
-
 </main>
 </Layout>

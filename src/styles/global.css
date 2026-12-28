@@ -87,7 +87,7 @@ input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
 .legal h2{font-size:22px;font-stretch:100%;letter-spacing:0;margin-bottom:8px}
 .legal section p+p,.legal section ul+p{margin-top:12px}
 .legal section ul{padding-left:1.1em;margin-top:8px}
-.legal dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);margin:32px 0 0;border-top:3px solid var(--gold)}
+.legal dl{display:grid;grid-template-columns:minmax(0,14.5em) minmax(0,1fr);margin:32px 0 0;border-top:3px solid var(--gold)}
 .legal dt,.legal dd{margin:0;padding:10px 16px 10px 0;border-bottom:1px solid #c6ccd2}
 .legal dt{font-weight:600}
 .legal .stand{margin-top:32px;font-size:16px}
