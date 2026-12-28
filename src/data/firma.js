@@ -3,22 +3,12 @@ export const firma = {
   name: 'Vero GmbH',
   telefon: '+43 664 5198260',
   telLink: 'tel:+436645198260',
-  email: 'office@vero-gmbh.at',
+  email: 'office@vero-gmbh.at', // Empfänger des Kontaktformulars: public/kontakt.php
   strasse: 'Styria Strasse 6',
   plz: '8042',
   ort: 'Graz',
   uid: 'ATU83702423',
   gegenstand: 'Vermittlung und Überlassung von Arbeitskräften, Interimsmanagement, Payrolling und Privat-Service',
-};
-
-// Wo die Website läuft: 'github' oder 'world4you'. Steuert den Hosting-Text in der Datenschutzerklärung,
-// beim Umzug also hier umstellen.
-export const hosting = 'github';
-
-// Direktversand des Kontaktformulars über ein Skript auf dem eigenen Webserver.
-// Solange url leer ist, öffnet das Formular das E-Mail-Programm. Die Datenschutzerklärung passt sich an.
-export const formular = {
-  url: '',
 };
 
 // Texte von Vero, nur Rechtschreibung und Grammatik angepasst

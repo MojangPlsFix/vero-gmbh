@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { firma, formular, hosting } from '../data/firma.js';
-const github = hosting === 'github';
+import { firma } from '../data/firma.js';
 ---
 <Layout titel="Datenschutzerklärung | Vero GmbH" beschreibung="Welche personenbezogenen Daten die Vero GmbH in Graz verarbeitet, wozu und wie lange." pfad="datenschutz.html">
 <main id="inhalt" class="legal rand">
@@ -18,18 +17,12 @@ const github = hosting === 'github';
   <section>
     <h2>2. Besuch der Website</h2>
     <p>Beim Aufruf dieser Website verarbeitet der Webserver technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, zuvor besuchte Seite sowie Browser und Betriebssystem. Ohne diese Daten kann die Website nicht angezeigt werden. Sie dienen dem sicheren und stabilen Betrieb. Rechtsgrundlage ist unser berechtigtes Interesse daran (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
-    {github ? (
-      <p>Die Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. GitHub speichert die IP-Adressen der Besucherinnen und Besucher zu Sicherheitszwecken. Wir haben auf diese Protokolle keinen Zugriff. Die Daten können in die USA übermittelt werden. GitHub ist nach dem EU-US-Datenschutzrahmen zertifiziert (Art.&nbsp;45 DSGVO) und verwendet Standardvertragsklauseln der EU-Kommission (Art.&nbsp;46 DSGVO). Angaben zur Speicherdauer finden Sie in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
-    ) : (
-      <p>Die Website liegt bei unserem Hosting-Anbieter World4You Internet Services GmbH, Wolfgang-Pauli-Straße 2, BT3, 4020 Linz, der die Daten in unserem Auftrag in Österreich verarbeitet (Art.&nbsp;28 DSGVO). Die Protokolldateien werden nach zwei Wochen automatisch gelöscht.</p>
-    )}
+    <p>Die Website liegt bei unserem Hosting-Anbieter World4You Internet Services GmbH, Wolfgang-Pauli-Straße 2, BT3, 4020 Linz, der die Daten in unserem Auftrag in Österreich verarbeitet (Art.&nbsp;28 DSGVO). Die Protokolldateien werden nach zwei Wochen automatisch gelöscht.</p>
   </section>
 
   <section>
     <h2>3. Kontaktaufnahme</h2>
-    <p>Wenn Sie uns anrufen, eine E-Mail schreiben oder das Kontaktformular verwenden, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu bearbeiten. Das sind Vor- und Nachname, E-Mail-Adresse oder Telefonnummer, Ihre Nachricht und auf Wunsch Firma und Rückruf. {formular.url
-      ? 'Das Kontaktformular überträgt Ihre Angaben verschlüsselt an unseren Webserver, der sie uns per E-Mail zustellt.'
-      : 'Das Kontaktformular öffnet Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht. Die Website selbst überträgt und speichert Ihre Angaben nicht.'}</p>
+    <p>Wenn Sie uns anrufen, eine E-Mail schreiben oder das Kontaktformular verwenden, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu bearbeiten. Das sind Vor- und Nachname, E-Mail-Adresse oder Telefonnummer, Ihre Nachricht und auf Wunsch Firma und Rückruf. Das Kontaktformular überträgt Ihre Angaben verschlüsselt an unseren Webserver, der sie uns per E-Mail zustellt.</p>
     <p>Geht es um einen Vertrag oder ein Angebot, ist die Rechtsgrundlage Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, sonst unser berechtigtes Interesse, Anfragen zu beantworten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Ihre Angaben sind freiwillig. Ohne E-Mail-Adresse oder Telefonnummer können wir Ihnen aber nicht antworten. Wir löschen Ihre Anfrage, sobald sie erledigt ist und wir sie nicht mehr für einen Vertrag oder wegen gesetzlicher Aufbewahrungspflichten brauchen.</p>
   </section>
 
@@ -58,7 +51,7 @@ const github = hosting === 'github';
       <li>Behörden und Sozialversicherungsträger</li>
       <li>Arbeitgeber und Einsatzbetriebe (siehe Punkt 4)</li>
     </ul>
-    <p>{github ? 'Außer beim Hosting dieser Website (siehe Punkt 2) übermitteln wir keine Daten in Länder außerhalb der EU und des EWR.' : 'Wir übermitteln keine Daten in Länder außerhalb der EU und des EWR.'} Automatisierte Entscheidungen oder Profiling nach Art.&nbsp;22 DSGVO gibt es bei uns nicht.</p>
+    <p>Wir übermitteln keine Daten in Länder außerhalb der EU und des EWR. Automatisierte Entscheidungen oder Profiling nach Art.&nbsp;22 DSGVO gibt es bei uns nicht.</p>
   </section>
 
   <section>

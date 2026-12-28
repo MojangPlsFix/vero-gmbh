@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { firma, formular, payrolling, unternehmen, privat } from '../data/firma.js';
+import { firma, payrolling, unternehmen, privat } from '../data/firma.js';
 
 const url = Astro.site.href;
 const basis = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -10,7 +10,6 @@ const leistungen = [
   { name: 'Payrolling', description: payrolling },
   { name: 'Privat-Service', description: privat.text },
 ];
-const direkt = Boolean(formular.url);
 
 // Strukturierte Daten für Google: Unternehmen und seine Leistungen
 const daten = {
@@ -81,36 +80,36 @@ const daten = {
     </div>
 
     <div>
-      <form id="anfrage" action={formular.url || `mailto:${firma.email}`} method="post" enctype={direkt ? undefined : 'text/plain'} data-an={firma.email} data-direkt={direkt ? '' : undefined}>
+      <form id="anfrage" action={`${basis}kontakt.php`} method="post">
         <fieldset class="breit wahl">
           <legend>Ich frage an als</legend>
-          <label><input type="radio" name="Anfrage als" value="Unternehmen" checked> Unternehmen</label>
-          <label><input type="radio" name="Anfrage als" value="Privatperson"> Privatperson</label>
+          <label><input type="radio" name="als" value="Unternehmen" checked> Unternehmen</label>
+          <label><input type="radio" name="als" value="Privatperson"> Privatperson</label>
         </fieldset>
         <label for="vorname">Vorname
-          <input id="vorname" name="Vorname" type="text" required maxlength="80" autocomplete="given-name"></label>
+          <input id="vorname" name="vorname" type="text" required maxlength="80" autocomplete="given-name"></label>
         <label for="nachname">Nachname
-          <input id="nachname" name="Nachname" type="text" required maxlength="80" autocomplete="family-name"></label>
+          <input id="nachname" name="nachname" type="text" required maxlength="80" autocomplete="family-name"></label>
         <label class="breit" for="firma" id="firma-feld">Firma (freiwillig)
-          <input id="firma" name="Firma" type="text" maxlength="160" autocomplete="organization"></label>
+          <input id="firma" name="firma" type="text" maxlength="160" autocomplete="organization"></label>
         <label for="email">E-Mail
           <input id="email" name="email" type="email" maxlength="160" autocomplete="email" aria-describedby="oder"></label>
         <label for="telefon">Telefon
-          <input id="telefon" name="Telefon" type="tel" maxlength="60" autocomplete="tel" aria-describedby="oder"></label>
+          <input id="telefon" name="telefon" type="tel" maxlength="60" autocomplete="tel" aria-describedby="oder"></label>
         <div class="breit rueckruf">
           <p id="oder" role="status">E-Mail oder Telefon, eines von beiden genügt.</p>
-          <label><input type="checkbox" id="rueckruf" name="Rückruf gewünscht" value="Ja"> Ich wünsche einen Rückruf</label>
+          <label><input type="checkbox" id="rueckruf" name="rueckruf" value="Ja"> Ich wünsche einen Rückruf</label>
         </div>
         <label class="breit" for="nachricht">Nachricht
-          <textarea id="nachricht" name="Nachricht" rows="4" required maxlength="1500"></textarea></label>
+          <textarea id="nachricht" name="nachricht" rows="4" required maxlength="1500"></textarea></label>
         <!-- Spamschutz: bleibt für Menschen unsichtbar und leer -->
         <div class="falle" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="breit senden">
-          <button class="knopf" type="submit" id="senden">{direkt ? 'Anfrage senden' : 'E-Mail öffnen'}</button>
-          <small>{direkt ? 'Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu bearbeiten.' : 'Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht, Sie müssen sie nur noch absenden.'} <a href={`${basis}datenschutz.html`}>Datenschutz</a></small>
+          <button class="knopf" type="submit" id="senden">Anfrage senden</button>
+          <small>Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu bearbeiten. <a href={`${basis}datenschutz.html`}>Datenschutz</a></small>
         </div>
         <div class="breit hilfe" id="hilfe" role="status" hidden>
-          <p><span id="hilfe-text">Es hat sich nichts geöffnet?</span> Kopieren Sie den Text und senden Sie ihn an <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
+          <p>Das Senden hat leider nicht geklappt. Kopieren Sie den Text und senden Sie ihn an <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
           <button class="knopf" type="button" id="kopieren">Text kopieren</button>
         </div>
       </form>
@@ -132,7 +131,7 @@ const daten = {
   const rueckruf = $<HTMLInputElement>('rueckruf');
   const senden = $<HTMLButtonElement>('senden');
   const kopieren = $<HTMLButtonElement>('kopieren');
-  const als = () => (form.elements.namedItem('Anfrage als') as RadioNodeList).value;
+  const als = () => (form.elements.namedItem('als') as RadioNodeList).value;
 
   // Regeln: E-Mail oder Telefon genügt; mit Rückruf ist das Telefon Pflicht; Firma nur bei Unternehmen
   const regeln = () => {
@@ -154,50 +153,34 @@ const daten = {
   // Die Knöpfe bei den Leistungen wählen gleich die passende Anfrage
   document.querySelectorAll<HTMLElement>('[data-als]').forEach((a) =>
     a.addEventListener('click', () => {
-      (form.elements.namedItem('Anfrage als') as RadioNodeList).value = a.dataset.als!;
+      (form.elements.namedItem('als') as RadioNodeList).value = a.dataset.als!;
       regeln();
     }));
 
   const text = () => {
     const w = Object.fromEntries(new FormData(form)) as Record<string, string>;
     return [
-      w.Nachricht, '',
-      `${w.Vorname} ${w.Nachname}`, w.Firma,
-      w.email && `E-Mail: ${w.email}`, w.Telefon && `Telefon: ${w.Telefon}`,
-      `Anfrage als: ${w['Anfrage als']}`, w['Rückruf gewünscht'] && 'Rückruf gewünscht: Ja',
+      w.nachricht, '',
+      `${w.vorname} ${w.nachname}`, w.firma,
+      w.email && `E-Mail: ${w.email}`, w.telefon && `Telefon: ${w.telefon}`,
+      `Anfrage als: ${w.als}`, w.rueckruf && 'Rückruf gewünscht: Ja',
     ].filter((z, i) => i === 1 || z).join('\n');
-  };
-
-  const zeigeHilfe = (satz: string) => {
-    $('hilfe-text').textContent = satz;
-    kopieren.textContent = 'Text kopieren';
-    $('hilfe').hidden = false;
   };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if ($<HTMLInputElement>('website').value) return;
-    const betreff = `Anfrage (${als()}): ${$<HTMLInputElement>('vorname').value} ${$<HTMLInputElement>('nachname').value}`;
-
-    if (!('direkt' in form.dataset)) {
-      location.href = `mailto:${form.dataset.an}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text().replace(/\r?\n/g, '\r\n'))}`;
-      zeigeHilfe('Es hat sich nichts geöffnet?');
-      return;
-    }
-
     senden.disabled = true;
     senden.textContent = 'Wird gesendet …';
     $('hilfe').hidden = true;
     try {
-      const daten = new FormData(form);
-      daten.delete('website');
-      const antwort = await fetch(form.action, { method: 'POST', body: daten, headers: { Accept: 'application/json' } });
+      const antwort = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!antwort.ok) throw new Error(String(antwort.status));
       form.hidden = true;
       $('danke').hidden = false;
       $('danke').focus();
     } catch {
-      zeigeHilfe('Das Senden hat leider nicht geklappt.');
+      kopieren.textContent = 'Text kopieren';
+      $('hilfe').hidden = false;
     } finally {
       senden.disabled = false;
       senden.textContent = 'Anfrage senden';

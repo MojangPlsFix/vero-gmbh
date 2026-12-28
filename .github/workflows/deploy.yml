@@ -7,16 +7,14 @@ on:
 permissions:
   contents: read
 
+# Nicht abbrechen: eine laufende Übertragung soll immer fertig werden
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  bauen:
+  website:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,26 +22,20 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # Liefert "/vero-gmbh" auf github.io und "" mit eigener Domain
-      - id: pages
-        uses: actions/configure-pages@v6
       - run: npm run build
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
+      - run: php -l dist/kontakt.php
 
-  veroeffentlichen:
-    if: github.ref == 'refs/heads/main'
-    needs: bauen
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - name: Zu World4You übertragen
+        if: github.ref == 'refs/heads/main'
+        env:
+          SSH_KEY: ${{ secrets.W4Y_SSH_KEY }}
+          HOST_KEY: www79.world4you.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINIKLuU2w7aXszsJE5fC8jHdpsenSn1ihYRcyV5w2hKa
+        # "P /*" schützt alles auf der obersten Ebene, was nicht aus dem Build kommt
+        # (stats, error, .cm4all von World4You). Gelöscht wird nur in eigenen Ordnern wie _astro.
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/w4y)
+          printf '%s\n' "$HOST_KEY" > ~/.ssh/known_hosts
+          rsync -rltz --chmod=D755,F644 --delay-updates --delete-delay --filter='P /*' --itemize-changes \
+            -e 'ssh -i ~/.ssh/w4y -o IdentitiesOnly=yes -o BatchMode=yes' \
+            dist/ ftp8181082@www79.world4you.com:web/
