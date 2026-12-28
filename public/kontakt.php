@@ -48,6 +48,12 @@ if (feld('website', 200) !== '') {
     antwort(200, 'Danke für Ihre Anfrage.', 'Wir haben Ihre Nachricht erhalten.');
 }
 
+// Unter 3 Sekunden füllt kaum ein Mensch das Formular aus. Ohne JavaScript fehlt die Angabe, dann entfällt die Prüfung.
+$dauer = feld('dauer', 10);
+if ($dauer !== '' && (float) $dauer < 3) {
+    antwort(422, 'Das ging sehr schnell.', 'Bitte warten Sie kurz und senden Sie die Anfrage noch einmal.');
+}
+
 $als = zeile('als', 20) === 'Privatperson' ? 'Privatperson' : 'Unternehmen';
 $name = trim(zeile('vorname', 80) . ' ' . zeile('nachname', 80));
 $firma = $als === 'Unternehmen' ? zeile('firma', 160) : '';
@@ -68,6 +74,10 @@ if ($rueckruf && $telefon === '') {
 }
 if ($email === '' && $telefon === '') {
     antwort(422, 'Da fehlt noch etwas.', 'Bitte geben Sie E-Mail oder Telefon an.');
+}
+
+if (preg_match_all('~https?://|(?<!//)www\.~i', $nachricht) > 3) {
+    antwort(422, 'Zu viele Links.', 'Ihre Nachricht enthält zu viele Links, höchstens drei sind möglich.');
 }
 
 $zeilen = ["Name: $name"];

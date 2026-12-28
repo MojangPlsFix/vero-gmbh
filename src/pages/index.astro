@@ -109,7 +109,7 @@ const daten = {
           <small>Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu bearbeiten. <a href={`${basis}datenschutz.html`}>Datenschutz</a></small>
         </div>
         <div class="breit hilfe" id="hilfe" role="status" hidden>
-          <p>Das Senden hat leider nicht geklappt. Kopieren Sie den Text und senden Sie ihn an <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
+          <p><span id="hilfe-text"></span> Oder kopieren Sie den Text und senden Sie ihn an <a href={`mailto:${firma.email}`}>{firma.email}</a>.</p>
           <button class="knopf" type="button" id="kopieren">Text kopieren</button>
         </div>
       </form>
@@ -172,13 +172,19 @@ const daten = {
     senden.disabled = true;
     senden.textContent = 'Wird gesendet …';
     $('hilfe').hidden = true;
+    let grund = 'Das Senden hat leider nicht geklappt. Versuchen Sie es bitte noch einmal.';
     try {
-      const antwort = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const daten = new FormData(form);
+      // Sekunden seit dem Laden der Seite, für den Spamschutz in kontakt.php
+      daten.set('dauer', (performance.now() / 1000).toFixed(1));
+      const antwort = await fetch(form.action, { method: 'POST', body: daten, headers: { Accept: 'application/json' } });
+      if (antwort.status === 422) grund = (await antwort.json()).meldung;
       if (!antwort.ok) throw new Error(String(antwort.status));
       form.hidden = true;
       $('danke').hidden = false;
       $('danke').focus();
     } catch {
+      $('hilfe-text').textContent = grund;
       kopieren.textContent = 'Text kopieren';
       $('hilfe').hidden = false;
     } finally {
