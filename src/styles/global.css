@@ -24,8 +24,9 @@ h3{font-size:18px;font-weight:640}
 
 .kopf{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px 0}
 .kopf img{height:104px;width:auto}
-.tel{font-weight:600;text-decoration:none;padding-block:10px;white-space:nowrap}
-.tel:hover{text-decoration:underline}
+.direkt{display:flex;gap:0 32px;flex:none}
+.direkt a{font-weight:600;text-decoration:none;padding-block:10px;white-space:nowrap}
+.direkt a:hover{text-decoration:underline}
 
 .intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px 48px;align-items:end;padding-block:clamp(44px,6vw,84px) clamp(44px,5vw,72px)}
 .intro h2{font-size:24px}
@@ -98,10 +99,14 @@ input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
   .teile{--schraege:0px}
   .teile section{padding-inline:24px}
 }
+@media(max-width:640px){
+  .direkt{flex-direction:column;align-items:flex-end}
+}
 @media(max-width:560px){
   :root{--breit:112%}
   body{font-size:17px}
-  .kopf{padding-top:16px}.kopf img{height:76px}
+  .kopf{padding-top:16px;gap:12px}.kopf img{height:76px}
+  .direkt{font-size:16px}
   .intro p,.teile p{font-size:18px}
   form{grid-template-columns:minmax(0,1fr)}
   .legal dl{grid-template-columns:minmax(0,1fr)}

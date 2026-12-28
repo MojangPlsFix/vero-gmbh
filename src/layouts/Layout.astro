@@ -41,7 +41,10 @@ const bild = new URL('og.png', Astro.site).href;
 
 <header class="kopf rand">
   <a href={basis}><Image src={logo} alt="Vero GmbH, Startseite" width={132} densities={[1, 2, 3]} loading="eager" decoding="sync" /></a>
-  <a class="tel" href={firma.telLink}>{firma.telefon}</a>
+  <div class="direkt">
+    <a href={firma.telLink}>{firma.telefon}</a>
+    <a href={`mailto:${firma.email}`}>{firma.email}</a>
+  </div>
 </header>
 
 <slot />
