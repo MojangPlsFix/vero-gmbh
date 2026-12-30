@@ -23,7 +23,7 @@ h3{font-size:18px;font-weight:640}
 .skip:focus{left:8px;top:8px;background:var(--navy);color:#fff;padding:10px 16px;z-index:2}
 
 .kopf{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px 0}
-.kopf img{height:104px;width:auto}
+.kopf img{height:135px;width:auto}
 .direkt{display:flex;gap:0 32px;flex:none}
 .direkt a{font-weight:600;text-decoration:none;padding-block:10px;white-space:nowrap}
 .direkt a:hover{text-decoration:underline}

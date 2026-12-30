@@ -1,5 +1,6 @@
 ---
-import logo from '../../marke/logo/vero-logo.svg';
+// Eigene Fassung für den Kopf: Kanten liegen bei 172 × 135 px genau auf ganzen Pixeln
+import logo from '../assets/vero-logo-kopf.svg';
 import schrift from '../assets/vero-sans.woff2?url';
 import { firma } from '../data/firma.js';
 import '../styles/global.css';
@@ -41,7 +42,7 @@ const bild = new URL('og.png', Astro.site).href;
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf rand">
-  <a href={basis}><img src={logo.src} alt="Vero GmbH, Startseite" width="132" height="104"></a>
+  <a href={basis}><img src={logo.src} alt="Vero GmbH, Startseite" width="172" height="135"></a>
   <div class="direkt">
     <a href={firma.telLink}>{firma.telefon}</a>
     <a href={`mailto:${firma.email}`}>{firma.email}</a>
